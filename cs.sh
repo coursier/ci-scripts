@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 
 # cs launcher script
-# This script lives at https://github.com/coursier/ci-scripts/blob/master/cs.sh
-# (Raw version for curl: https://github.com/coursier/ci-scripts/raw/master/cs.sh)
+# This script lives at https://github.com/coursier/coursier/blob/main/cs.sh
+# (Raw version for curl: https://github.com/coursier/coursier/raw/main/cs.sh)
+#
+# A copy of it is kept at https://github.com/coursier/ci-scripts/blob/master/cs.sh
 
 # Originally adapted from https://github.com/VirtusLab/scala-cli/blob/b754d2afdda114e97febfb0090773cc582bafd19/scala-cli.sh
 
 set -eu
 
-CS_VERSION="2.1.25-M4"
+CS_VERSION="2.1.25-M26"
 
 GH_ORG="coursier"
 GH_NAME="coursier"
@@ -66,7 +68,11 @@ fi
 
 if [ ! -f "$CS_BIN_PATH" ]; then
   if [ "$IS_WINDOWS" == true ]; then
-    unzip -p "$CACHE_DEST" cs-x86_64-pc-win32.exe > "$CS_BIN_PATH"
+    # PowerShell is always available on Windows, unlike unzip, that MinGit doesn't ship.
+    # The archive only contains cs-x86_64-pc-win32.exe, which is what CS_BIN_PATH points at.
+    CS_ARCHIVE="$CACHE_DEST" CS_ARCHIVE_DEST="$(dirname "$CACHE_DEST")" \
+      powershell -NoProfile -NonInteractive -Command \
+      'Expand-Archive -LiteralPath $env:CS_ARCHIVE -DestinationPath $env:CS_ARCHIVE_DEST -Force'
   else
     gunzip -k "$CACHE_DEST"
   fi
