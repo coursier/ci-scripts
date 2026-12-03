@@ -1,4 +1,4 @@
-# ci-scripts
+# coursier CI scripts
 
 > [!WARNING]
 > The `cs.sh` script in this repository is only a copy kept for backward compatibility.
